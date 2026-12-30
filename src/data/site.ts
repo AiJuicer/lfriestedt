@@ -1,5 +1,5 @@
 // Every word on the page lives here.
-// Anything in [brackets] is a placeholder waiting for real copy.
+// Anything in [brackets] is a placeholder: muted on the page, left out of llms.txt.
 
 export const site = {
   first: 'Luke',
@@ -15,9 +15,12 @@ export const site = {
     '[Something Luke is learning, reading or building.]',
   ],
   // Leave href out and the entry shows as plain text.
+  // profile: true marks a page that is Luke, such as a social account.
   links: [
-    { label: 'GitHub', href: 'https://github.com/AiJuicer' },
+    { label: 'GitHub', href: 'https://github.com/AiJuicer', profile: true },
     { label: 'Page source', href: 'https://github.com/AiJuicer/lfriestedt' },
     { label: '[Email or LinkedIn]' },
-  ] as { label: string; href?: string }[],
+  ] as { label: string; href?: string; profile?: boolean }[],
 };
+
+export const isPlaceholder = (text: string) => text.startsWith('[');

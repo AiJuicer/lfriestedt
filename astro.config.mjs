@@ -5,4 +5,6 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://aijuicer.github.io',
   base: '/lfriestedt',
+  // The CSS is tiny, so ship it inside the page instead of as a blocking request.
+  build: { inlineStylesheets: 'always' },
 });

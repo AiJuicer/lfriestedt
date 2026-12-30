@@ -1,12 +1,30 @@
 ---
 import '@fontsource-variable/archivo/wdth.css';
+import fontUrl from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import '../styles/global.css';
 import Copy from '../components/Copy.astro';
 import { site } from '../data/site';
 
 const name = `${site.first} ${site.last}`;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const url = new URL(`${base}/`, Astro.site);
+const url = new URL(`${base}/`, Astro.site).href;
+
+// Tells search engines and AI agents who this page is about.
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url,
+  name,
+  description: site.description,
+  mainEntity: {
+    '@type': 'Person',
+    name,
+    givenName: site.first,
+    familyName: site.last,
+    url,
+    sameAs: site.links.filter((link) => link.profile).map((link) => link.href),
+  },
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -19,35 +37,39 @@ const url = new URL(`${base}/`, Astro.site);
     <meta property="og:title" content={name} />
     <meta property="og:description" content={site.description} />
     <meta property="og:url" content={url} />
+    <meta property="og:type" content="profile" />
     <link rel="canonical" href={url} />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="alternate" type="text/plain" href={`${base}/llms.txt`} title="Plain-text version for AI agents" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   </head>
   <body>
     <header class="hero">
       <canvas id="contours" aria-hidden="true"></canvas>
-      <h1 class="name" aria-label={name}>
-        <span class="first" aria-hidden="true">{site.first}</span>
-        <span class="last" aria-hidden="true">{site.last}</span>
+      <h1 class="name">
+        <span class="first">{site.first}</span>{' '}
+        <span class="last">{site.last}</span>
       </h1>
       <p class="intro"><Copy text={site.intro} /></p>
     </header>
 
     <main>
-      <section class="row about">
-        <h2>About</h2>
+      <section class="row about" aria-labelledby="about">
+        <h2 id="about">About</h2>
         <div>{site.about.map((text) => <p><Copy text={text} /></p>)}</div>
       </section>
 
-      <section class="row now">
-        <h2>Now</h2>
+      <section class="row now" aria-labelledby="now">
+        <h2 id="now">Now</h2>
         <ul>{site.now.map((text) => <li><Copy text={text} /></li>)}</ul>
       </section>
 
-      <section class="row links">
-        <h2>Links</h2>
+      <section class="row links" aria-labelledby="links">
+        <h2 id="links">Links</h2>
         <ul>
-          {site.links.map(({ label, href }) => (
-            <li>{href ? <a href={href}>{label}</a> : <Copy text={label} />}</li>
+          {site.links.map(({ label, href, profile }) => (
+            <li>{href ? <a href={href} rel={profile ? 'me' : undefined}>{label}</a> : <Copy text={label} />}</li>
           ))}
         </ul>
       </section>

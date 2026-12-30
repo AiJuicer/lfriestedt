@@ -82,6 +82,9 @@ ul { list-style: none; padding: 0; }
 
 @media (max-width: 700px) {
   .row { grid-template-columns: minmax(0, 1fr); }
+  /* Thumb-sized targets */
+  .links li { line-height: 1.35; }
+  .links a { display: inline-block; }
 }
 @media (prefers-reduced-motion: reduce) {
   .links a { transition: none; }

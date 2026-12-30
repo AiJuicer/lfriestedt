@@ -1,5 +1,6 @@
 ---
 // Mutes [bracketed] placeholder copy so it is easy to spot.
+import { isPlaceholder } from '../data/site';
 const { text } = Astro.props as { text: string };
 ---
-<span class:list={{ todo: text.startsWith('[') }}>{text}</span>
+<span class:list={{ todo: isPlaceholder(text) }}>{text}</span>
