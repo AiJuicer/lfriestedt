@@ -1,0 +1,62 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import Copy from '../components/Copy.astro';
+import { site } from '../data/site';
+
+const name = `${site.first} ${site.last}`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = new URL(`${base}/`, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{name}</title>
+    <meta name="description" content={site.description} />
+    <meta name="theme-color" content="#11110f" />
+    <meta property="og:title" content={name} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:url" content={url} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+  </head>
+  <body>
+    <header class="hero">
+      <canvas id="contours" aria-hidden="true"></canvas>
+      <h1 class="name" aria-label={name}>
+        <span class="first" aria-hidden="true">{site.first}</span>
+        <span class="last" aria-hidden="true">{site.last}</span>
+      </h1>
+      <p class="intro"><Copy text={site.intro} /></p>
+    </header>
+
+    <main>
+      <section class="row about">
+        <h2>About</h2>
+        <div>{site.about.map((text) => <p><Copy text={text} /></p>)}</div>
+      </section>
+
+      <section class="row now">
+        <h2>Now</h2>
+        <ul>{site.now.map((text) => <li><Copy text={text} /></li>)}</ul>
+      </section>
+
+      <section class="row links">
+        <h2>Links</h2>
+        <ul>
+          {site.links.map(({ label, href }) => (
+            <li>{href ? <a href={href}>{label}</a> : <Copy text={label} />}</li>
+          ))}
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      import { startContours } from '../scripts/contours';
+      const canvas = document.querySelector<HTMLCanvasElement>('#contours');
+      if (canvas) startContours(canvas);
+    </script>
+  </body>
+</html>

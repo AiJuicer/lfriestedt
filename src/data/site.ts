@@ -1,0 +1,23 @@
+// Every word on the page lives here.
+// Anything in [brackets] is a placeholder waiting for real copy.
+
+export const site = {
+  first: 'Luke',
+  last: 'Friestedt',
+  description: 'The personal site of Luke Friestedt.',
+  intro: '[One line about what Luke does goes here.]',
+  about: [
+    '[Two or three sentences about Luke: location, work, interests.]',
+  ],
+  now: [
+    'Trying out a website on GitHub Pages.',
+    '[Something Luke is working on.]',
+    '[Something Luke is learning, reading or building.]',
+  ],
+  // Leave href out and the entry shows as plain text.
+  links: [
+    { label: 'GitHub', href: 'https://github.com/AiJuicer' },
+    { label: 'Page source', href: 'https://github.com/AiJuicer/lfriestedt' },
+    { label: '[Email or LinkedIn]' },
+  ] as { label: string; href?: string }[],
+};
